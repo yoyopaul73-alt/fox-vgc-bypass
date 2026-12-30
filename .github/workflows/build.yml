@@ -1,0 +1,16 @@
+name: Build FOX VGC BYPASS
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Build
+        run: cl /EHsc /O2 /DUNICODE /D_UNICODE fox_vgc_bypass.cpp /Fe:fox_vgc_bypass.exe
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: fox_vgc_bypass
+          path: fox_vgc_bypass.exe
